@@ -1,0 +1,20 @@
+[user]
+	email = ssallam@noon.com
+	name = Seif Yehia Sallam
+[alias]
+	st = status
+	ch = checkout
+	chb = checkout -b
+	lg = log --oneline --decorate --all --graph
+	ll = log --oneline --decorate --graph --author='Seif Yehia Sallam'
+	l-config = config --list
+	m-nff = merge --no-ff
+	nbr = checkout -b
+	br = "!f() { git branch --sort=-creatordate --format='%(creatordate:short) %(refname:short) %(subject)' | awk -v current=\"$(git rev-parse --abbrev-ref HEAD)\" '{ date=$1; name=$2; $1=\"\"; $2=\"\"; sub(/^  /, \"\", $0); msg=$0; if (name == current) printf \"\\033[1;36m%-12s %-30s %s\\033[0m\\n\", date, name, msg; else printf \"\\033[0;34m%-12s \\033[0;35m%-30s \\033[0;37m%s\\033[0m\\n\", date, name, msg; }' | less -RX; }; f"
+	up-all = push origin --all
+	up = push origin
+[push]
+	autoSetupRemote = 1
+[pull]
+	rebase = true
+	ff = only
